@@ -114,6 +114,7 @@ std::string readLine() {
                     }
                     ++lcpNum;
                 }
+                
                 if (lcpNum > prefix.size()){
                     std::string suffix = matches.front().substr(prefix.size(), lcpNum - prefix.size());
 
@@ -164,7 +165,7 @@ struct Command {
 };
 
 const std::unordered_set<std::string> builtins = {
-  "echo", "exit", "type", "pwd", "cd"
+  "echo", "exit", "type", "pwd", "cd", "complete"
 };
 
 // Parse arguments, quotes, escapes, and stdout redirection.
@@ -404,6 +405,9 @@ void executeBuiltin(const Command& cmd) {
                 *errorOutput << target << ": not found\n";
             }
         }
+    }
+    else if (name == "complete"){
+        //wait for implementation
     }
 }
 
