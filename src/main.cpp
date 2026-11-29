@@ -407,7 +407,11 @@ void executeBuiltin(const Command& cmd) {
         }
     }
     else if (name == "complete"){
-        //wait for implementation
+        const std::string& flag = args[1];
+        const std::string& command = args[2];
+        if (flag == "-p"){
+            *output << "complete: <" << command << ">: no completion specification"
+        }
     }
 }
 
