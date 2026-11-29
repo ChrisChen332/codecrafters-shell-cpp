@@ -410,7 +410,7 @@ void executeBuiltin(const Command& cmd) {
         const std::string& flag = args[1];
         const std::string& command = args[2];
         if (flag == "-p"){
-            *output << "complete: <" << command << ">: no completion specification";
+            *output << "complete: " << command << ": no completion specification";
         }
     }
 }
