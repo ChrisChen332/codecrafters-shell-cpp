@@ -14,6 +14,7 @@
 #include <sys/wait.h>
 #include <termios.h>
 #include <algorithm>
+#include <unordered_map>
 
 namespace fs = std::filesystem;
 
@@ -167,6 +168,8 @@ struct Command {
 const std::unordered_set<std::string> builtins = {
   "echo", "exit", "type", "pwd", "cd", "complete"
 };
+
+std::unordered_map<std::string, std::string> completions;
 
 // Parse arguments, quotes, escapes, and stdout redirection.
 Command parseCommand(const std::string& input) {
@@ -407,10 +410,23 @@ void executeBuiltin(const Command& cmd) {
         }
     }
     else if (name == "complete"){
-        const std::string& flag = args[1];
-        const std::string& command = args[2];
-        if (flag == "-p"){
-            *output << "complete: " << command << ": no completion specification\n";
+        if (args.size() >= 4 && args[1] == "-C") {
+            completions[args[3]] = args[2];
+        }
+        else if (args.size() >= 3 && args[1] == "-p") {
+            std::string command = args[2];
+
+            if (completions.contains(command)) {
+                *output << "complete -C '"
+                        << completions.at(command)
+                        << "' "
+                        << command << "\n";
+            }
+            else {
+                *errorOutput << "complete: "
+                            << command
+                            << ": no completion specification\n";
+            }
         }
     }
 }
